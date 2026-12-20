@@ -2,14 +2,16 @@
 # The reviewer starts fresh: it sees the diff, the repository and your rules, not the session that wrote the code.
 # It comments only. It cannot approve or merge; branch protection still decides.
 #
-# Setup: add the repository secret ANTHROPIC_API_KEY (or use CLAUDE_CODE_OAUTH_TOKEN),
-# or run /install-github-app in Claude Code, which sets up the app and the secret for you.
+# Setup: run /install-github-app in Claude Code, which installs the GitHub app and adds the secret,
+# or add the repository secret ANTHROPIC_API_KEY yourself.
+# With a Claude subscription instead of an API key: store CLAUDE_CODE_OAUTH_TOKEN and replace the
+# anthropic_api_key line below with: claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 # Docs: https://code.claude.com/docs/en/github-actions
 name: AI review
 
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
   group: ai-review-${{ github.event.pull_request.number }}

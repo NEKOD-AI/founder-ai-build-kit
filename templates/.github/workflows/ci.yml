@@ -22,16 +22,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Node example. For Python, swap for actions/setup-python and pip/pytest.
+      # Node example: these steps run only when the repository has a package-lock.json.
+      # For another stack, replace them (for Python: actions/setup-python, pip install, pytest).
       - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
         with:
           node-version: 22
           cache: npm
 
-      - run: npm ci
-      - run: npm run lint --if-present
-      - run: npm test --if-present
-      - run: npm run build --if-present
+      - if: hashFiles('package-lock.json') != ''
+        run: npm ci
+      - if: hashFiles('package-lock.json') != ''
+        run: npm run lint --if-present
+      - if: hashFiles('package-lock.json') != ''
+        run: npm test --if-present
+      - if: hashFiles('package-lock.json') != ''
+        run: npm run build --if-present
 
   secrets:
     name: Secret scan

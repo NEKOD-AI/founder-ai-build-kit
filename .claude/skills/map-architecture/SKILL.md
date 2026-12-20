@@ -14,7 +14,7 @@ An agent that knows where things live changes code in one place instead of addin
 3. For each part, find where it lives and what it depends on.
 4. Find the places that are done more than one way (two auth checks, two database clients, duplicated helpers). List them under "Inconsistencies".
 5. Mark sensitive areas: authentication, sessions, billing, permissions, migrations, anything handling personal data.
-6. Write `docs/architecture.md` using `templates/docs/architecture-map.md`. Include a Mermaid diagram of how data moves.
+6. Write `docs/architecture.md`. Use the structure of `templates/docs/architecture-map.md` if it is in the repository; otherwise use these sections: The parts, How data moves, External services, Rules for changing the structure, Sensitive areas. Include a Mermaid diagram of how data moves.
 
 ## Rules
 

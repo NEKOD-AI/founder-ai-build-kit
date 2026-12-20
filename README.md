@@ -4,7 +4,7 @@ A starter kit for founders who build their product with AI coding tools. It turn
 
 The idea behind it: the AI writes the code, the structure around it keeps the work reliable, and people make the decisions.
 
-Nothing here is tied to one company or one stack. Adapt every file to your product.
+The templates are not tied to one company or one stack. Adapt every file to your product. The slides show how one startup applies them.
 
 ## Who it is for
 
@@ -22,7 +22,7 @@ Nothing here is tied to one company or one stack. Adapt every file to your produ
 | [`templates/.github/`](templates/.github/) | CI with secret scanning, an advisory AI review on every pull request, Dependabot, and pull request and ticket templates | Your code is on GitHub |
 | [`checklists/`](checklists/) | GitHub setup, security and privacy, and what to check before you install someone else's skill | Before you go live, and every quarter |
 | [`slides/`](slides/) | The workshop slides as a PDF ([Keeping AI-built products reliable](slides/keeping-ai-built-products-reliable.pdf), AI4ALL, 16 December 2026) | You want the overview the kit is built from |
-| [`from-zimo/`](from-zimo/) | Zimo Holdijk's parts: the discussion skill and the plan-first workflow | You start a new feature |
+| [`from-zimo/`](from-zimo/) | Zimo Holdijk's parts: the plan-first workflow, and his discussion skill (coming soon) | You start a new feature |
 
 ## Start in 30 minutes
 

@@ -51,7 +51,7 @@ Replace everything in <angle brackets>. Delete sections you do not need. Shorter
 ## Tickets and pull requests
 
 - Tickets follow the format in `.claude/skills/write-ticket/SKILL.md`.
-- Pull requests use `.github/PULL_REQUEST_TEMPLATE.md` (from `templates/.github/` in the kit). One pull request per ticket.
+- Pull requests use `.github/PULL_REQUEST_TEMPLATE.md`. One pull request per ticket.
 
 ## Rules added because of past mistakes
 

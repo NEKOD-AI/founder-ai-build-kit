@@ -7,7 +7,7 @@ version: 1
 
 repository:
   default_branch: main           # the branch agents read from
-  staging_branch: staging        # delete this line if you have no staging branch
+  staging_branch: staging        # no staging branch? use main here, in digest.sources.git_branches and in executor.base
 
 slack:
   channels:

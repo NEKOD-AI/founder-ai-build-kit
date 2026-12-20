@@ -52,7 +52,7 @@ Each finding is its own message. The prefix and the ID are plain text at the ver
 *Where:* `path:line@<sha>`
 *Fix:* <one sentence>. Auto-fix: yes
 *Who:* <@SLACKID> <one question, only if someone other than the approver should answer>
-Reply with: `continue` · `later` · `never` · `why`
+Reply with: `continue` · `later` · `never` · `why`   (leave out `continue` when Auto-fix is no)
 ```
 
 Offer `continue` only when Auto-fix is yes. On Mondays, add the count of unanswered findings to the header. Never post them again.

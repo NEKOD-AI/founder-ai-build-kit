@@ -15,7 +15,7 @@ You turn what was discussed into a one-page feature plan. You do not write code.
 
 ## Write
 
-Use `templates/docs/feature-plan.md` (or `docs/feature-plan.md`) as the structure. Fill every section:
+Use `docs/feature-plan.md` or `templates/docs/feature-plan.md` as the structure, whichever exists. If neither exists, use the sections below. Fill every section:
 
 - **The bet:** one sentence with the users, the problem, the expected result, and how we will know.
 - **What the user sees:** 3 to 6 steps, in the user's words.
