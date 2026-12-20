@@ -1,0 +1,113 @@
+# Agent roster: the single source of truth for scheduled agents.
+# Each role = one scheduled task. The task holds only the bootstrap prompt (see agents/README.md);
+# behaviour lives in agents/roles/<role>.md and the switches live here, both changed by pull request.
+# Replace every <...> before enabling a role.
+
+version: 1
+
+repository:
+  default_branch: main           # the branch agents read from
+  staging_branch: staging        # delete this line if you have no staging branch
+
+slack:
+  channels:
+    digest:        { name: "#daily-digest",  id: "<C0123456789>" }
+    eng-lead:      { name: "#agents-eng",    id: "<C0123456789>" }
+    product-drift: { name: "#agents-product", id: "<C0123456789>" }
+  # Fail closed: the executor ignores every reply unless it comes from one of these Slack user IDs.
+  approver_user_ids:
+    - "<U0123456789>"            # <founder name>
+  # shared_user: agents post through your own Slack account. Then an agent message can look like your
+  # reply, so the executor must stay in dry_run. separate_bot: agents post with a Slack app token you
+  # never use yourself. The executor may only be live with separate_bot.
+  agent_identity: shared_user    # shared_user | separate_bot
+  approver_message_rules:
+    exact_reply_only: true       # the whole reply must be one command word
+    ignore_if_text_contains: ["Sent using"]   # connector footers mark agent-written messages
+  people:                        # who agents may tag, mapped from git authors
+    founder:
+      slack_id: "<U0123456789>"
+      git: ["<github-username>"]
+  tagging:
+    max_tags_per_question: 2
+  agent_message_prefixes: ["[digest]", "[eng-lead]", "[product]", "[executor]"]
+  message_format:
+    id_pattern: "<F or Q>-<MMDD>-<n>"   # F = finding (eng-lead), Q = question (product-drift)
+  reply_commands:                # the whole command surface; nothing else is acted on
+    continue: do what the finding or question proposes (alias y)
+    y: same as continue
+    never: dismiss, never raised again (alias n)
+    n: same as never
+    later: snooze 7 days
+    why: the agent replies in the thread with the evidence
+
+limits:
+  max_questions_per_day: 3       # per role
+  max_runtime_minutes: 30
+  budget_usd_per_day: 5
+
+roles:
+  digest:
+    enabled: false               # turn on first
+    mode: dry_run                # dry_run: print the draft in the run log, post nothing
+    schedule: "0 7 * * *"        # cron, UTC
+    prompt: agents/roles/digest.md
+    window_hours: 24
+    sources:
+      git_branches: [main, staging]
+      tickets: read-only         # Linear, GitHub Issues, Jira...
+      meetings: read-only        # optional: your notetaker
+    autonomy: L0
+
+  eng-lead:
+    enabled: false
+    mode: dry_run
+    schedule: "0 5 * * 1-5"
+    prompt: agents/roles/eng-lead.md
+    scope:
+      daily: files changed on the staging (or default) branch in the last 24 hours
+      weekly: full sweep on Mondays
+    autonomy: L2
+
+  product-drift:
+    enabled: false
+    mode: dry_run
+    schedule: "30 5 * * 1-5"
+    prompt: agents/roles/product-drift.md
+    baselines: [docs/product-brief.md, docs/decisions.md]
+    autonomy: L1
+
+  executor:
+    enabled: false               # last to turn on
+    mode: dry_run                # live only with agent_identity: separate_bot and a second reviewer
+    schedule: "35 * * * *"       # hourly
+    prompt: agents/roles/executor.md
+    base: staging                # branch fixes from this branch
+    branch_prefix: agent/fix-
+    allowed_fix_classes:
+      - remove-dead-code
+      - remove-unused-imports
+      - consolidate-duplicate-helper   # max 5 files
+    allowed_paths: ["src/"]      # add your server folder if you have one
+    never_touch:                 # always wins over allowed_paths
+      - agents/                  # the executor never edits its own rules
+      - .github/
+      - .claude/
+      - CLAUDE.md
+      - package.json
+      - package-lock.json
+      - .env
+    never_touch_name_contains:   # case-insensitive, whole path
+      [auth, billing, payment, stripe, session, secret, credential, permission, policy, token, migration]
+    max_prs_per_run: 3
+    gates:                       # every gate runs once before a push
+      - npm run lint
+      - npm test
+      - npm run build
+    end_state: open a pull request against the base branch, never merge, post the link in the thread
+
+promotion:
+  scorecard: agents/scorecard.md
+  min_approved_runs: 10
+  max_reverts: 0
+  max_failed_gates: 0

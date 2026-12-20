@@ -1,0 +1,45 @@
+# CI: runs on every pull request and on pushes to main.
+# Adjust the "Checks" job to your stack. The secret scan works as it is.
+name: CI
+
+on:
+  pull_request:
+    branches: [main, staging]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node example. For Python, swap for actions/setup-python and pip/pytest.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint --if-present
+      - run: npm test --if-present
+      - run: npm run build --if-present
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Community Gitleaks action: no licence key needed, also for organization repositories.
+      # (The official gitleaks/gitleaks-action needs a free licence key for organization accounts.)
+      - uses: gacts/gitleaks@v1
