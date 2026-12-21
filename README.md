@@ -58,3 +58,7 @@ Treat these files as code. Change a rule or a skill through a pull request, and 
 ## Credits
 
 Prepared by Antigoni Kourou and Zimo Holdijk for the founders of the AI4ALL MVP to Market programme. Questions and improvements are welcome as issues or pull requests.
+
+## Licence
+
+The templates, skills, guides and workflows are under the [MIT licence](LICENSE): copy and adapt them freely, and keep the copyright line. The slides in `slides/` and the NEKOD name and logo are not covered; all rights reserved.
