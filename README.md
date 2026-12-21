@@ -61,4 +61,4 @@ Prepared by Antigoni Kourou and Zimo Holdijk for the founders of the AI4ALL MVP 
 
 ## Licence
 
-The templates, skills, guides and workflows are under the [MIT licence](LICENSE): copy and adapt them freely, and keep the copyright line. The slides in `slides/` and the NEKOD name and logo are not covered; all rights reserved.
+The templates, skills, guides and workflows are under the [MIT licence](LICENSE): copy and adapt them freely, and keep the copyright line. The slides in `slides/` and the NEKOD name and logo are not covered; see [slides/LICENSE](slides/LICENSE).
