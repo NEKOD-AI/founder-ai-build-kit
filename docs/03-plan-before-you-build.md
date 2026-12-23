@@ -14,7 +14,7 @@ On a real feature, expect to spend roughly 60% of the time deciding and planning
 
 | Step | Who | Skill or template |
 |---|---|---|
-| Discuss the feature | You and the AI as a thinking partner | Zimo's discussion skill in [`from-zimo/`](../from-zimo/) (coming soon) |
+| Discuss the feature | You and the AI as a thinking partner | `/plan-first:discuss-feature` from Zimo's [plan-first](https://github.com/Zimoholdijk/plan-first-development) plugin for Claude Code (install steps in [`from-zimo/`](../from-zimo/)) |
 | Write the PRD | AI drafts, you correct | [`write-prd`](../.claude/skills/write-prd/SKILL.md), [feature plan template](../templates/docs/feature-plan.md) |
 | Review the plan | Three agents: one asks questions, one answers from the codebase, one tries to break it | [`plan-review`](../.claude/skills/plan-review/SKILL.md) |
 | Build in small steps | One agent, one step at a time | Your rules file |
